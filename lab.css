@@ -1,0 +1,64 @@
+/* ---------- Home page with the policy lab on the right ---------- */
+:root { --lab-accent: #c93d17; --lab-bg: #fff; --lab-other: #5f7280; --lab-button: #c93d17; --lab-flood: #b9dcea; }
+.with-lab { grid-template-columns: 187px minmax(0, 660px) 340px; column-gap: 44px; }
+/* Same height as the line under "Welcome!": content padding + title + line margin */
+.lab-column { margin-top: calc(42px + 21.6px + 18px); }
+
+.lab { border-top: 5px solid #000; padding-top: 14px; background: var(--lab-bg); color: var(--text); font: 14px/1.5 var(--sans); }
+.lab h2 { margin: 0 0 4px; font: 700 18px/1.2 var(--sans); }
+.lab p { margin: 0; font-size: 13.5px; }
+.lab canvas { display: block; width: 100%; }
+.lab-map { margin: 6px 0; cursor: grab; touch-action: pan-y; border-radius: 4px; }
+.lab-map:active { cursor: grabbing; }
+.lab-map:focus-visible { outline: 2px solid var(--lab-accent); }
+
+.lab-key { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 4px; font-size: 12.5px; }
+.lab-key span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--c); }
+.key-cut { --c: var(--lab-accent); }
+.key-other { --c: var(--lab-other); }
+.key-flood { --c: var(--lab-flood); }
+.lab-key .key-flood::before { height: 10px; }
+.key-without { --c: repeating-linear-gradient(90deg, var(--lab-accent) 0 4px, transparent 4px 7px); }
+
+.lab-result { display: flex; align-items: center; gap: 14px; margin: 12px 0; font-size: 13px; line-height: 1.4; }
+.lab-estimate { flex: none; color: var(--lab-accent); font-size: 36px; font-weight: 700; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.lab-result b { font-variant-numeric: tabular-nums; }
+
+.lab-buttons { display: flex; gap: 8px; margin: 12px 0 10px; }
+.lab button { flex: 1; padding: 8px 12px; border: 1px solid var(--lab-button); border-radius: 4px; background: var(--lab-button); color: #fff; font: 600 14px var(--sans); cursor: pointer; }
+.lab button:hover { background: #a83010; }
+.lab .lab-size { background: transparent; color: var(--lab-accent); }
+.lab .lab-size:hover { background: var(--line); }
+.lab button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.lab .lab-note { color: var(--muted); font-size: 12px; }
+
+/* Details shown only when enlarged */
+.lab:not(.large) .only-large { display: none; }
+
+/* ---------- Enlarged view ---------- */
+.lab-dialog { width: min(980px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; border: 0; border-radius: 6px; background: var(--lab-bg); }
+.lab-dialog::backdrop { background: rgb(0 0 0 / .55); }
+.lab.large { padding: 24px; }
+.lab.large h2 { font-size: 24px; }
+.lab.large p { font-size: 15px; max-width: 75ch; }
+.lab.large .lab-note { font-size: 13px; }
+.lab.large .lab-view { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: center; }
+.lab.large .lab-estimate { font-size: 48px; }
+.lab.large .lab-buttons { max-width: 280px; }
+.lab-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
+.lab-controls input { display: block; width: 100%; margin: 8px 0 4px; accent-color: var(--lab-accent); }
+
+/* ---------- Narrower screens: the lab goes below the text ---------- */
+@media (max-width: 1180px) {
+  .with-lab { grid-template-columns: 187px minmax(0, 760px); }
+  .lab-column { grid-column: 2; max-width: 420px; margin-top: 40px; }
+}
+@media (max-width: 760px) {
+  .lab-column { max-width: none; }
+  .lab.large { padding: 16px; }
+  .lab.large .lab-view { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+@media (prefers-color-scheme: dark) {
+  :root { --lab-accent: #ff8a61; --lab-bg: #15191c; --lab-other: #93a5b1; --lab-flood: #34596a; }
+  .lab { border-top-color: #d9dde0; }
+}

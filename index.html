@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arafate Affo | Economics, Université de Sherbrooke</title>
+  <meta name="description" content="PhD candidate in Economics at the Université de Sherbrooke. Research on environmental and climate economics, public finance, development economics and AI.">
+  <link rel="canonical" href="https://arafate-affo.github.io/">
+  <meta property="og:url" content="https://arafate-affo.github.io/">
+  <meta property="og:image" content="https://arafate-affo.github.io/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Arafate Affo | Economics, Université de Sherbrooke">
+  <meta property="og:description" content="PhD candidate in Economics at the Université de Sherbrooke. Research on environmental and climate economics, public finance, development economics and AI.">
+  <meta property="og:locale" content="en_CA">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Arafate Affo", "url": "https://arafate-affo.github.io/", "affiliation": {"@type": "CollegeOrUniversity", "name": "Université de Sherbrooke"}, "sameAs": ["https://www.linkedin.com/in/arafate-affo-507753270/"]}</script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <header class="menu">
+    <a class="site-name" href="index.html">Arafate A. | Homepage</a>
+    <nav aria-label="Main menu">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="research.html">Research</a>
+      <a href="cv.html">CV</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="layout with-lab">
+    <aside class="profile" aria-label="Profile">
+      <img src="images/profile.jpg" width="538" height="691" alt="Portrait of Arafate Affo">
+      <div>
+        <p class="name">Arafate AFFO</p>
+        <p class="bio">PhD Candidate in Economics<br>Université de Sherbrooke</p>
+      </div>
+      <ul>
+        <li><span><i class="icon location" aria-hidden="true"></i>Québec, Canada</span></li>
+        <li><a href="mailto:Arafate.Affo@USherbrooke.ca"><i class="icon email" aria-hidden="true"></i>Email</a></li>
+        <li><a href="https://www.linkedin.com/in/arafate-affo-507753270/"><i class="icon linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+        <!-- Les liens des trois lignes suivantes se règlent dans links.js -->
+        <li><span class="pending" data-link="researchgate"><i class="icon researchgate" aria-hidden="true"></i>ResearchGate</span></li>
+        <li><span class="pending" data-link="scholar"><i class="icon scholar" aria-hidden="true"></i>Google Scholar</span></li>
+        <li><span class="pending" data-link="github"><i class="icon github" aria-hidden="true"></i>GitHub</span></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <h1>Welcome!</h1>
+      <hr>
+      <p>I am a PhD candidate in Economics at the <a href="https://www.usherbrooke.ca/">Université de Sherbrooke</a>, Canada.</p>
+      <p>My research interests span environmental and climate economics, public finance, development economics, and the macroeconomics of artificial intelligence.</p>
+      <p>I am particularly interested in impact evaluation and quantitative economic analysis, with a focus on combining econometric methods, geospatial data, artificial intelligence, and data science.</p>
+
+      <h2>Research Interests</h2>
+      <ul>
+        <li>Environmental and Climate Economics</li>
+        <li>Public Finance</li>
+        <li>Development Economics</li>
+        <li>Macroeconomics of Artificial Intelligence</li>
+      </ul>
+
+      <h2>Methodological Interests</h2>
+      <ul>
+        <li>Applied Econometrics and Causal Inference</li>
+        <li>Impact Evaluation</li>
+        <li>Geospatial Analysis</li>
+        <li>Artificial Intelligence and Data Science</li>
+      </ul>
+
+      <h2 id="contact">Contact</h2>
+      <p>
+        Email: <a href="mailto:Arafate.Affo@USherbrooke.ca">Arafate.Affo@USherbrooke.ca</a><br>
+        Address: 2500, boul. de l’Université, Sherbrooke (Québec) J1K 2R1
+      </p>
+    </main>
+
+    <aside class="lab-column" aria-label="Interactive illustration">
+      <section class="lab" aria-labelledby="lab-title">
+        <h2 id="lab-title">Can flood protection save a city’s budget?</h2>
+        <p>A difference-in-differences experiment in an imaginary Canadian city. Taller buildings pay more property tax. Click a district to protect it, or drag to turn the city.</p>
+        <p class="only-large">Each flood lowers property values, so the city collects less property tax, even in the protected district. A simple before-and-after comparison makes the protection look like a failure. Comparing with the other districts reveals the revenue it saved, shown in orange.</p>
+        <div class="lab-view">
+          <canvas class="lab-map" tabindex="0" role="img" aria-label="Simulated 3D city where building height shows property tax revenue, blue shows flood water, and orange shows the revenue saved by the protection. Use the arrow keys to move the district."></canvas>
+          <div>
+            <canvas class="lab-chart" role="img" aria-label="Average property tax revenue per block over ten years, in the protected district, in the other districts, and estimated without the protection."></canvas>
+            <div class="lab-key"><span class="key-cut">Protected district</span><span class="key-other">Other districts</span><span class="key-without">Without protection (estimated)</span><span class="key-flood">Floods</span></div>
+            <div class="lab-result">
+              <output class="lab-estimate"></output>
+              <div>of property tax saved per block, per year (estimate)<br>True effect: <b class="lab-true"></b><span class="only-large"><br>Simple before vs. after: <b class="lab-naive"></b></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="lab-controls only-large">
+          <label>Year <span class="lab-year-text"></span><input class="lab-year" type="range" min="0" max="9" step="any" value="9"></label>
+          <label>Protection stops <span class="lab-effect-text"></span>% of flood damage<input class="lab-effect" type="range" min="0" max="100" step="5" value="80"></label>
+        </div>
+        <div class="lab-buttons"><button type="button" class="lab-play">Play</button><button type="button" class="lab-size">Enlarge</button></div>
+        <p class="lab-note">Simulated data, for illustration only.</p>
+      </section>
+    </aside>
+  </div>
+
+  <footer>© 2026 Arafate Affo</footer>
+  <script src="links.js"></script>
+  <script src="lab.js"></script>
+</body>
+</html>

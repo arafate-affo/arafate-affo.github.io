@@ -1,0 +1,95 @@
+/* ---------- Base ---------- */
+:root {
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Times New Roman", Times, serif;
+  --text: #494e52;
+  --muted: #697077;
+  --line: #f2f3f3;
+  --link: #24788f;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: #fff; color: var(--text); font: 15px/1.8 var(--serif);
+}
+a { color: var(--link); }
+a:hover { color: #000; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+/* ---------- Menu ---------- */
+.menu {
+  display: flex; align-items: center; min-height: 86px; padding: 18px;
+  border-bottom: 1px solid var(--line); font: 18px/1.5 var(--sans);
+}
+.menu a { color: var(--muted); text-decoration: none; padding: 9px 0; }
+.menu a:hover, .menu a[aria-current] { color: #000; }
+.menu .site-name { width: 260px; flex: none; font-weight: 700; }
+.menu nav { display: flex; flex-wrap: wrap; column-gap: 36px; }
+
+
+/* ---------- Two columns ---------- */
+.layout {
+  display: grid; grid-template-columns: 187px minmax(0, 760px); column-gap: 73px;
+  padding: 36px 18px 54px; flex: 1; align-items: start;
+}
+
+/* ---------- Profile ---------- */
+.profile { font: 13.5px/1.5 var(--sans); }
+.profile img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--line); border-radius: 4px;
+}
+.profile .name { margin: 10px 0 0; font-size: 18px; font-weight: 700; line-height: 1.2; }
+.profile .bio { margin: 10px 0 20px; }
+.profile ul { list-style: none; margin: 0; padding: 0; }
+.profile li { margin-bottom: 10px; }
+.profile li > * { display: inline-flex; align-items: center; gap: 6px; color: var(--text); text-decoration: none; }
+.profile li > a:hover { text-decoration: underline; }
+.profile li > .pending { color: var(--muted); cursor: default; }
+.icon { width: 15px; height: 15px; flex: none; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.linkedin { background: #0a66c2; }
+
+/* ---------- Content ---------- */
+.content { padding-top: 42px; }
+.content h1, .content h2 { font: 700 18px/1.2 var(--sans); margin: 36px 0 12px; }
+.content h1 { margin-top: 0; }
+.content hr { border: 0; height: 5px; background: #000; margin: 18px 0; }
+.content p { margin: 0 0 23px; }
+.content ul { margin: 0; padding-left: 20px; }
+.content li { margin-bottom: 4px; }
+.soon { color: var(--muted); font-style: italic; }
+
+/* ---------- Footer ---------- */
+footer { padding: 28px 18px; background: var(--line); border-top: 1px solid #cbcfd2; color: #5d646a; }
+
+/* ---------- Phone and small tablet ---------- */
+@media (max-width: 760px) {
+  .menu { display: block; padding: 12px 18px; }
+  .menu .site-name { display: inline-block; width: auto; }
+  .menu nav { column-gap: 22px; font-size: 16px; }
+  .layout { display: block; padding-top: 24px; }
+  .profile { display: grid; grid-template-columns: 136px 1fr; column-gap: 18px; align-items: start; }
+  .profile .name { margin-top: 0; }
+  .profile .bio { margin-bottom: 0; }
+  .profile ul { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; }
+  .content { padding-top: 22px; }
+}
+
+/* ---------- Dark mode (follows the visitor's device) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root { --text: #d9dde0; --muted: #a3abb2; --line: #2b3136; --link: #6fc3da; color-scheme: dark; }
+  body { background: #15191c; }
+  a:hover, .menu a:hover, .menu a[aria-current] { color: #fff; }
+  .content hr { background: #d9dde0; }
+  .linkedin { background: #5aa7f0; }
+  footer { background: #1d2226; border-color: #2b3136; color: #a3abb2; }
+}
+
+/* ---------- Icons ---------- */
+.location { --icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill-rule='evenodd'%20d='M12%201a8%208%200%200%200-8%208c0%205.5%208%2014%208%2014s8-8.500%208-14a8%208%200%200%200-8-8z'/%3E%3C/svg%3E"); }
+.email { --icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M2%204h20a1%201%200%200%201%201%201v1.200L12%2013.500%201%206.200V5a1%201%200%200%201%201-1zM1%208.600V19a1%201%200%200%200%201%201h20a1%201%200%200%200%201-1V8.600L12%2015.900z'/%3E%3C/svg%3E"); }
+.linkedin { --icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill-rule='evenodd'%20d='M3%201h18a2%202%200%200%201%202%202v18a2%202%200%200%201-2%202H3a2%202%200%200%201-2-2V3a2%202%200%200%201%202-2zM4.500%209.500v10h3.200v-10zM6.100%204.500a1.850%201.850%200%201%200%200%203.700%201.850%201.850%200%200%200%200-3.700zM9.800%209.500v10H13v-5.300c0-1.400.6-2.200%201.700-2.200s1.600.8%201.600%202.200v5.300h3.200v-6c0-2.700-1.400-4.200-3.500-4.200-1.500%200-2.400.7-3%201.600V9.500z'/%3E%3C/svg%3E"); }
+.researchgate { --icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill-rule='evenodd'%20d='M2%201h20v22H2zM5%207v10h2v-3.800h1.200L10.200%2017h2.300l-2.300-4.200A3%203%200%200%200%208.800%207zM7%208.700h1.700a1.400%201.400%200%200%201%200%202.800H7zM19.300%208.800A3.600%203.600%200%200%200%2013%2011.300v1.400a3.600%203.600%200%200%200%207%201.200v-2.400h-3.300v1.600H18c-.2%201.400-1%202-1.700%202-1%200-1.600-.8-1.600-2.200v-1.800c0-1.400.6-2.200%201.600-2.200.7%200%201.200.4%201.500%201z'/%3E%3C/svg%3E"); }
+.scholar { --icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M12%203%200%209l12%206%209-4.500V17h2V9zM5%2013.500V18c0%201.500%203.200%203%207%203s7-1.500%207-3v-4.500L12%2017z'/%3E%3C/svg%3E"); }
+.github { --icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cpath%20fill-rule='evenodd'%20d='M8%200C3.58%200%200%203.58%200%208c0%203.54%202.29%206.53%205.47%207.59.4.07.55-.17.55-.38%200-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01%201.08.58%201.23.82.72%201.21%201.87.87%202.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95%200-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12%200%200%20.67-.21%202.2.82.64-.18%201.32-.27%202-.27s1.36.09%202%20.27c1.53-1.04%202.2-.82%202.2-.82.44%201.1.16%201.92.08%202.12.51.56.82%201.27.82%202.15%200%203.07-1.87%203.75-3.65%203.95.29.25.54.73.54%201.48%200%201.07-.01%201.93-.01%202.2%200%20.21.15.46.55.38A8.01%208.01%200%200%200%2016%208c0-4.42-3.58-8-8-8z'/%3E%3C/svg%3E"); }
